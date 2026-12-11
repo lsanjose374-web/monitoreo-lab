@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monitoreo</title>
+<meta name="theme-color" content="#1f4e8c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Monitoreo">
+<style>
+html,body{margin:0;height:100%;background:#1f4e8c;font-family:system-ui,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+#inst{position:fixed;right:12px;bottom:12px;z-index:2;display:none;padding:10px 16px;border:0;border-radius:24px;
+ background:#1f4e8c;color:#fff;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#off{position:fixed;inset:0;display:none;place-items:center;color:#fff;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<iframe src="https://script.google.com/macros/s/AKfycbwHTvul-BxplMbkvdCVf_l9a2BtR_p8eHKxAMMV3IQPk2Ubvrk_W_WPxSa2lNCOGBkJ6g/exec" title="Monitoreo de ambientes y refrigeración" allow="clipboard-write"></iframe>
+<button id="inst">Instalar app</button>
+<div id="off"><p>Sin conexión a internet.<br>La app necesita internet para guardar en la hoja.</p></div>
+<script>
+let ev;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;inst.style.display='block'});
+inst.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;inst.style.display='none'};
+addEventListener('appinstalled',()=>inst.style.display='none');
+const net=()=>off.style.display=navigator.onLine?'none':'grid';addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
